@@ -1,0 +1,222 @@
+[
+  {
+    "q": "BMT qachon tashkil etilgan?",
+    "opts": [
+      "1919-yil",
+      "1945-yil",
+      "1955-yil",
+      "1991-yil"
+    ],
+    "a": 1,
+    "why": "BMT Ikkinchi jahon urushidan keyin xalqaro tinchlik va xavfsizlikni mustahkamlash maqsadida tuzilgan."
+  },
+  {
+    "q": "BMT Nizomi qachon kuchga kirgan?",
+    "opts": [
+      "1945-yil 24-oktabr",
+      "1944-yil 1-yanvar",
+      "1946-yil 10-dekabr",
+      "1950-yil 2-mart"
+    ],
+    "a": 0,
+    "why": "BMT Nizomi 1945-yil 24-oktabrda kuchga kirgan. Shu sana BMT kuni sifatida nishonlanadi."
+  },
+  {
+    "q": "BMTning bosh qarorgohi qaysi shaharda joylashgan?",
+    "opts": [
+      "Jeneva",
+      "Parij",
+      "Nyu-York",
+      "Vena"
+    ],
+    "a": 2,
+    "why": "BMTning bosh qarorgohi AQSHning Nyu-York shahrida joylashgan."
+  },
+  {
+    "q": "BMTning asosiy maqsadlaridan biri qaysi?",
+    "opts": [
+      "Faqat savdo qilish",
+      "Xalqaro tinchlik va xavfsizlikni saqlash",
+      "Sport musobaqalarini boshqarish",
+      "Davlatlarning ichki qonunlarini yozish"
+    ],
+    "a": 1,
+    "why": "BMT xalqaro tinchlik va xavfsizlikni saqlash, hamkorlikni rivojlantirish va inson huquqlarini qo‘llab-quvvatlashga xizmat qiladi."
+  },
+  {
+    "q": "BMT Bosh Assambleyasida har bir a’zo davlat nechta ovozga ega?",
+    "opts": [
+      "Bitta",
+      "Ikkita",
+      "Beshta",
+      "Aholisiga qarab"
+    ],
+    "a": 0,
+    "why": "Bosh Assambleyada har bir a’zo davlat bir ovozga ega."
+  },
+  {
+    "q": "BMT Xavfsizlik Kengashining doimiy a’zolari soni nechta?",
+    "opts": [
+      "3 ta",
+      "5 ta",
+      "10 ta",
+      "15 ta"
+    ],
+    "a": 1,
+    "why": "Xavfsizlik Kengashining 5 doimiy a’zosi bor."
+  },
+  {
+    "q": "BMTning bolalar huquqlari va farovonligi bilan shug‘ullanuvchi jamg‘armasi qaysi?",
+    "opts": [
+      "UNICEF",
+      "UNESCO",
+      "WHO",
+      "FAO"
+    ],
+    "a": 0,
+    "why": "UNICEF — BMT Bolalar jamg‘armasi bo‘lib, bolalar huquqlari va farovonligini qo‘llab-quvvatlaydi."
+  },
+  {
+    "q": "UNESCO asosan qaysi sohalarda faoliyat yuritadi?",
+    "opts": [
+      "Ta’lim, fan va madaniyat",
+      "Harbiy xavfsizlik",
+      "Xalqaro bojxona",
+      "Neft eksporti"
+    ],
+    "a": 0,
+    "why": "UNESCO ta’lim, fan va madaniyat sohalarida xalqaro hamkorlikni rivojlantiradi."
+  },
+  {
+    "q": "Inson huquqlari umumjahon deklaratsiyasi qachon qabul qilingan?",
+    "opts": [
+      "1945-yil 24-oktabr",
+      "1948-yil 10-dekabr",
+      "1955-yil 1-sentabr",
+      "1992-yil 2-mart"
+    ],
+    "a": 1,
+    "why": "Deklaratsiya 1948-yil 10-dekabrda BMT Bosh Assambleyasi tomonidan qabul qilingan."
+  },
+  {
+    "q": "BMTning rasmiy tillari nechta?",
+    "opts": [
+      "4 ta",
+      "5 ta",
+      "6 ta",
+      "8 ta"
+    ],
+    "a": 2,
+    "why": "BMTning 6 rasmiy tili: arab, xitoy, ingliz, fransuz, rus va ispan tillari."
+  },
+  {
+    "q": "O‘zbekiston davlat mustaqilligini qaysi kuni e’lon qilgan?",
+    "opts": [
+      "31-avgust 1991-yil",
+      "1-sentabr 1992-yil",
+      "2-mart 1992-yil",
+      "8-dekabr 1992-yil"
+    ],
+    "a": 0,
+    "why": "O‘zbekiston davlat mustaqilligi 1991-yil 31-avgustda e’lon qilingan. 1-sentabr Mustaqillik kuni deb belgilangan."
+  },
+  {
+    "q": "O‘zbekiston BMTga qachon a’zo bo‘lgan?",
+    "opts": [
+      "1-sentabr 1991-yil",
+      "2-mart 1992-yil",
+      "24-oktabr 1993-yil",
+      "8-dekabr 1992-yil"
+    ],
+    "a": 1,
+    "why": "O‘zbekiston 1992-yil 2-mart kuni BMTga to‘laqonli a’zo bo‘lgan."
+  },
+  {
+    "q": "BMTning Toshkentdagi vakolatxonasi qaysi yili ochilgan?",
+    "opts": [
+      "1991-yil",
+      "1992-yil",
+      "1993-yil",
+      "2000-yil"
+    ],
+    "a": 2,
+    "why": "BMTning O‘zbekistondagi vakolatxonasi 1993-yilda Toshkentda ochilgan."
+  },
+  {
+    "q": "O‘zbekiston BMT Inson huquqlari bo‘yicha kengashiga qaysi davr uchun saylangan?",
+    "opts": [
+      "2017–2019",
+      "2019–2021",
+      "2021–2023",
+      "2023–2025"
+    ],
+    "a": 2,
+    "why": "O‘zbekiston 2020-yil 13-oktabrda saylanib, 2021–2023-yillarda Kengash a’zosi bo‘lgan."
+  },
+  {
+    "q": "2021-yil 18-may kuni BMT Bosh Assambleyasi O‘zbekiston tashabbusi bilan qaysi hudud haqida rezolyutsiya ma’qulladi?",
+    "opts": [
+      "Farg‘ona vodiysi",
+      "Orolbo‘yi mintaqasi",
+      "Zarafshon vodiysi",
+      "Toshkent vohasi"
+    ],
+    "a": 1,
+    "why": "Rezolyutsiya Orolbo‘yi mintaqasini ekologik innovatsiyalar va texnologiyalar zonasi deb e’lon qilishga qaratilgan."
+  },
+  {
+    "q": "O‘zbekiston Konstitutsiyasining yangi tahriri bo‘yicha referendum qachon o‘tkazilgan?",
+    "opts": [
+      "30-aprel 2023-yil",
+      "9-may 2022-yil",
+      "1-sentabr 2023-yil",
+      "8-dekabr 2021-yil"
+    ],
+    "a": 0,
+    "why": "Yangi tahrirdagi Konstitutsiya bo‘yicha referendum 2023-yil 30-aprelda o‘tkazilgan."
+  },
+  {
+    "q": "O‘zbekistonda prezidentlik saylovi 2016-yilda qaysi voqeadan keyin bo‘lib o‘tgan?",
+    "opts": [
+      "Parlament saylovidan",
+      "Prezident Islom Karimov vafotidan",
+      "Konstitutsiya qabulidan",
+      "BMTga a’zolikdan"
+    ],
+    "a": 1,
+    "why": "2016-yil sentabrida Prezident Islom Karimov vafotidan so‘ng dekabr oyida prezident saylovi o‘tkazilgan."
+  },
+  {
+    "q": "O‘zbekistonning 2017–2021-yillardagi rivojlanish strategiyasi nechta ustuvor yo‘nalishni qamrab olgan?",
+    "opts": [
+      "3 ta",
+      "4 ta",
+      "5 ta",
+      "7 ta"
+    ],
+    "a": 2,
+    "why": "Harakatlar strategiyasi beshta ustuvor yo‘nalishdan iborat bo‘lgan."
+  },
+  {
+    "q": "O‘zbekiston tashabbusi bilan 2021-yilda Orolbo‘yi bo‘yicha qabul qilingan BMT rezolyutsiyasining asosiy yo‘nalishi nima edi?",
+    "opts": [
+      "Yangi poytaxt qurish",
+      "Ekologik innovatsiyalar va texnologiyalarni rivojlantirish",
+      "Harbiy ittifoq tuzish",
+      "Savdo bojlarini bekor qilish"
+    ],
+    "a": 1,
+    "why": "Rezolyutsiya Orolbo‘yida ekologik innovatsiyalar va texnologiyalarni rivojlantirishga xalqaro e’tiborni kuchaytirdi."
+  },
+  {
+    "q": "BMT Barqaror rivojlanish maqsadlari nechta?",
+    "opts": [
+      "8 ta",
+      "12 ta",
+      "17 ta",
+      "20 ta"
+    ],
+    "a": 2,
+    "why": "BMTning 2030-yilgacha bo‘lgan kun tartibida 17 ta Barqaror rivojlanish maqsadi belgilangan."
+  }
+]

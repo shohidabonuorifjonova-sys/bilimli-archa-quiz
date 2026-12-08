@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Bilimli archa</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#071b18;--panel:#102d27;--gold:#ffd166;--cream:#fff8e7;--muted:#b9d4c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#1d5542,var(--bg) 65%);color:var(--cream);font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+main{max-width:560px;margin:auto;padding:18px 16px 32px}.top{text-align:center}.top h1{font-size:26px;margin:8px 0 3px}.top p{color:var(--muted);margin:0 0 12px;font-size:14px}
+.tree-wrap{display:flex;justify-content:center;align-items:center;min-height:210px;margin:6px auto 14px;position:relative}
+.tree{font-size:150px;line-height:1;filter:drop-shadow(0 8px 10px #0008);position:relative}
+.star{position:absolute;top:0;font-size:30px;animation:twinkle 1.5s infinite alternate}
+@keyframes twinkle{to{transform:scale(1.25);filter:brightness(1.5)}}
+.ornaments{position:absolute;inset:25px 0 10px;pointer-events:none}
+.orn{position:absolute;font-size:23px;animation:pop .35s ease-out;filter:drop-shadow(0 2px 3px #0008)}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.25)}100%{transform:scale(1)}}
+.panel{background:#102d27eF;border:1px solid #ffffff22;border-radius:20px;padding:17px;box-shadow:0 12px 35px #0004}
+.progress{height:8px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:8px 0 16px}.bar{height:100%;width:0;background:linear-gradient(90deg,#ffd166,#f78c6b);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+h2{font-size:19px;line-height:1.35;margin:8px 0 15px}
+.answers{display:grid;gap:9px}.answer{width:100%;text-align:left;padding:13px 14px;border-radius:13px;border:1px solid #ffffff30;background:#194438;color:white;font-size:15px;cursor:pointer}
+.answer:disabled{opacity:.8}.answer.good{border:2px solid #68d391;background:#164d36}.answer.bad{border:2px solid #ff8585;background:#542b2b}
+.feedback{min-height:42px;color:var(--muted);font-size:13px;line-height:1.4;margin-top:12px}
+button.primary{border:0;border-radius:14px;background:var(--gold);color:#18352b;font-weight:800;font-size:16px;padding:13px 18px;width:100%;margin-top:12px;cursor:pointer}
+button.primary:disabled{opacity:.4}.hidden{display:none}.score{text-align:center}.score strong{font-size:42px;color:var(--gold)}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
+</style></head>
+<body><main>
+<header class="top"><div style="font-size:28px">✨ 🎄 ✨</div><h1>Bilimli archa</h1><p>BMT va O‘zbekistonning eng yangi tarixi</p></header>
+<div class="tree-wrap"><div class="star">⭐</div><div class="tree">🎄</div><div class="ornaments" id="ornaments"></div></div>
+<section class="panel" id="quiz">
+<div class="meta"><span id="counter">1 / 20-savol</span><span id="score">🎁 0 ta o‘yinchoq</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<h2 id="question"></h2><div class="answers" id="answers"></div>
+<div class="feedback" id="feedback"></div><button class="primary hidden" id="next">Keyingi savol →</button>
+</section>
+<section class="panel score hidden" id="result">
+<div style="font-size:42px">🎄</div><h2>Archangiz tayyor!</h2><strong id="finalScore">0 / 20</strong>
+<p id="finalText"></p><button class="primary" onclick="restart()">Qayta o‘ynash</button>
+</section>
+<p class="small">Har bir to‘g‘ri javob — archangizga bitta bezak! 🎁</p>
+</main>
+<script>
+const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand(); if(tg.themeParams?.bg_color) document.documentElement.style.setProperty('--bg',tg.themeParams.bg_color);}
+let data=[],index=0,correct=0,locked=false;
+const toys=['🔴','🟡','🔵','🟣','🟢','⭐','🎀','🧸','🔔','💎','❤️','🧡','💚','💜','🌟','🎁','❄️','🪄','🍬','🪅'];
+const positions=[[43,13],[26,26],[59,27],[37,40],[66,44],[19,49],[49,55],[76,58],[31,67],[57,73],[13,74],[70,80],[42,84],[83,40],[24,87],[55,20],[72,66],[35,56],[61,92],[18,36]];
+fetch('questions.json').then(r=>r.json()).then(d=>{data=d;render()}).catch(()=>{document.getElementById('question').textContent='Savollar yuklanmadi. Internetni tekshiring.'});
+function render(){locked=false;document.getElementById('counter').textContent=(index+1)+' / '+data.length+'-savol';document.getElementById('score').textContent='🎁 '+correct+' ta o‘yinchoq';document.getElementById('bar').style.width=(index/data.length*100)+'%';document.getElementById('question').textContent=data[index].q;document.getElementById('feedback').textContent='';document.getElementById('next').classList.add('hidden');let a=document.getElementById('answers');a.innerHTML='';data[index].opts.forEach((opt,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+opt;b.onclick=()=>choose(i,b);a.appendChild(b)})}
+function choose(i,button){if(locked)return;locked=true;let item=data[index],buttons=[...document.querySelectorAll('.answer')];buttons.forEach((b,j)=>{b.disabled=true;if(j===item.a)b.classList.add('good')});if(i===item.a){correct++;addToy(index);document.getElementById('feedback').textContent='🎉 To‘g‘ri! '+item.why}else{button.classList.add('bad');document.getElementById('feedback').textContent='Bu safar to‘g‘ri kelmadi. '+item.why}document.getElementById('score').textContent='🎁 '+correct+' ta o‘yinchoq';document.getElementById('next').textContent=index===data.length-1?'Natijani ko‘rish 🎄':'Keyingi savol →';document.getElementById('next').classList.remove('hidden')}
+function addToy(n){let el=document.createElement('span');el.className='orn';el.textContent=toys[n%toys.length];el.style.left=positions[n][0]+'%';el.style.top=positions[n][1]+'%';document.getElementById('ornaments').appendChild(el)}
+document.getElementById('next').onclick=()=>{index++;if(index<data.length)render();else finish()};
+function finish(){document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('finalScore').textContent=correct+' / '+data.length;document.getElementById('finalText').textContent=correct===20?'Ajoyib! Archangiz barcha bezaklar bilan to‘ldi!':correct>=15?'Juda yaxshi natija! Archangiz chiroyli bezatildi.':correct>=10?'Yaxshi harakat! Yana bir bor urinib ko‘ring.':'Mashq qilishda davom eting — keyingi safar archangiz yanada chiroyli bo‘ladi!';document.getElementById('bar').style.width='100%';}
+function restart(){index=0;correct=0;document.getElementById('ornaments').innerHTML='';document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render()}
+</script></body></html>
